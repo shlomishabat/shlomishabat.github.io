@@ -367,8 +367,8 @@ print('CHALLENGE' if 'sg_ss' in b or 'enablejs' in b else 'results')"</code></pr
   <p>
     It is an ARX block cipher (add / rotate / XOR): 15 rounds of 8- and 3-bit rotations,
     additions, and XORs against a round constant derived from the key plus 3766, returning
-    8 output bytes. <!-- NEW TEXT -->The structure (ROR 8, ROL 3, add, XOR with a round-dependent key) resembles
-    Speck64.<!-- /NEW TEXT --> Its key material comes from the bytecode
+    8 output bytes. The structure (ROR 8, ROL 3, add, XOR with a round-dependent key) resembles
+    Speck64. Its key material comes from the bytecode
     header (registers seeded per load), so the same ciphertext decrypts differently on every response.
   </p>
   <p>
@@ -441,9 +441,9 @@ cross-check (validates the tool):
     The list of collected signals therefore can't easily be enumerated by reading the code - it has
     to be observed while the engine runs, which is the dynamic phase.
   </p>
-  <!-- NEW TEXT -->
+  
   <p>Prior work: BgUtils and the YouTube PoToken research.</p>
-  <!-- /NEW TEXT -->
+  
 
   <h2 id="dynamic">Dynamic - watching it run</h2>
   <p class="section-lead">
@@ -552,11 +552,11 @@ cross-check (validates the tool):
     <table>
       <tbody>
         <tr><td>Timing</td><td>performance.now (25,257 reads: bg 11,661 / eval 13,416 / other 180) · performance.timing (570) · performance.timeOrigin (88)</td></tr>
-        <!-- NEW TEXT --><tr><td>Browser identity</td><td>navigator.userAgent (6,236 reads: eval 2,532 / other 3,704) · navigator.userAgentData (90: eval 27 / other 63)</td></tr><!-- /NEW TEXT -->
+        <tr><td>Browser identity</td><td>navigator.userAgent (6,236 reads: eval 2,532 / other 3,704) · navigator.userAgentData (90: eval 27 / other 63)</td></tr>
         <tr><td>Environment</td><td>screen.* · devicePixelRatio · innerWidth / innerHeight / outerWidth / outerHeight · hardwareConcurrency · deviceMemory · maxTouchPoints · connection · performance.memory · plugins / mimeTypes · languages · history.length</td></tr>
         <tr><td>Locale / clock</td><td>Date.getTimezoneOffset (45) · wall clock (hours / minutes)</td></tr>
         <tr><td>Automation probes</td><td>webdriver (navigator / window / element attribute) · document.__webdriver_script_fn · $cdc_ (ChromeDriver) · domAutomationController · cefsharp_CreatePromise · __nightmare · awesomium · windmill · boundObject · PerfTestReturnValue</td></tr>
-        <!-- NEW TEXT --><tr><td>Observed in a run not shown</td><td>document.hidden / readyState · Function.prototype.toString · mousedown / mouseup / touchstart / touchend listeners · callPhantom · Cypress · ubot</td></tr><!-- /NEW TEXT -->
+        <tr><td>Observed in a run not shown</td><td>document.hidden / readyState · Function.prototype.toString · mousedown / mouseup / touchstart / touchend listeners · callPhantom · Cypress · ubot</td></tr>
       </tbody>
     </table>
   </div>
@@ -575,12 +575,12 @@ cross-check (validates the tool):
     clock. This exposes artificial slowdown - a debugger, single-stepping, or heavy
     instrumentation stretches the timing. Polled continuously (25,257 reads in the run shown). I did not find a puzzle loop.
   </p>
-  <!-- NEW TEXT -->
+  
   <p>
     <span class="ul">Browser identity</span> - navigator.userAgent and navigator.userAgentData. userAgent is read
     6,236 times (2,532 in eval, 3,704 in other code), userAgentData 90 times (27 in eval, 63 in other).
   </p>
-  <!-- /NEW TEXT -->
+  
   <p>
     <span class="ul">Liveness</span> - document.hidden / document.readyState, polled constantly in a run not shown here.
   </p>
@@ -671,9 +671,9 @@ Object.defineProperty(Document.prototype, 'cookie', {
 
   <h2 id="practice">What this means in practice</h2>
   <p>
-    <!-- NEW TEXT -->Because the challenge is a timing check plus an environment and automation scan, getting through it is
+    Because the challenge is a timing check plus an environment and automation scan, getting through it is
     about being a real browser, not looking like one. BotGuard reads the user-agent, so spoofing it is not
-    free, and I did not see it read canvas or the GPU string. I did not test which signals gate the verdict.<!-- /NEW TEXT -->
+    free, and I did not see it read canvas or the GPU string. I did not test which signals gate the verdict.
   </p>
 
   <div class="repo-box">
