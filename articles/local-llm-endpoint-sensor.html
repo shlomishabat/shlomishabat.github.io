@@ -274,7 +274,7 @@
   <p><strong>Claim.</strong> Three things, in three captures.</p>
   <ol>
     <li>A known harness is found by the same chain as the unknown one.</li>
-    <li>There are two ways to modify a model, and only one of them changes the file. A different build is a different file: name, tensor count and hash differ, and the header shows it at first open. A <code>SYSTEM</code> override changes nothing in the file: it lives in Ollama's manifest on disk and in the prompt the server sends to its <code>llama-server</code> child. The file hash catches the first; only the disk and the internal hop catch the second.</li>
+    <li>There are two ways to modify a model, and only one of them changes the file. A different build is a different file: name, tensor count and hash differ, and the header shows it at first open. A <code>SYSTEM</code> override changes nothing in the file: it lives in Ollama's manifest on disk and in the prompt the server sends to its runner child, the <code>ollama</code> binary itself started with the <code>runner</code> subcommand. The file hash catches the first; only the disk and the internal hop catch the second.</li>
     <li>A new model arriving is an event. <code>Bionic</code> writes it and opens it; the header is read at that first open, before anything uses the file.</li>
   </ol>
 
