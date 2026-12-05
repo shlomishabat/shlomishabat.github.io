@@ -144,6 +144,7 @@
   a.article-link { text-decoration: none; color: inherit; transition: all .2s; }
   a.article-link:hover { border-color: var(--accent); background: var(--card-hover); }
   a.article-link .badge { color: var(--accent); border-color: var(--accent); }
+  .article-card.upcoming { opacity: .55; }
   .badge {
     font-family: var(--mono); font-size: 11.5px; white-space: nowrap;
     color: var(--accent2); border: 1px solid var(--accent2); opacity: .8;
@@ -202,20 +203,18 @@
     </div>
     <span class="badge">read</span>
   </a>
-  <a class="article-card article-link" href="articles/ai-honeypot.html">
+  <div class="article-card upcoming">
     <div>
       <h3>What attackers actually do to an exposed Ollama server</h3>
-      <p>A honeypot study of a decoy self-hosted LLM backend on the open internet, running since 18 Jul 2026.</p>
     </div>
-    <span class="badge">read</span>
-  </a>
-  <a class="article-card article-link" href="articles/botguard-interstitial.html">
+    <span class="badge">coming soon</span>
+  </div>
+  <div class="article-card upcoming">
     <div>
       <h3>Google's BotGuard Interstitial Challenge Breakdown</h3>
-      <p>Reverse engineering Google's bot challenge down to the VM: a JavaScript challenge that turns out to be a timing / integrity gate on top of a broad environment scan.</p>
     </div>
-    <span class="badge">read</span>
-  </a>
+    <span class="badge">coming soon</span>
+  </div>
 </section>
 
 
