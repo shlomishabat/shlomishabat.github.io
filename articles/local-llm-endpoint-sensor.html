@@ -118,7 +118,7 @@
   <div class="meta">September 2026 · <span class="tag-inline">AI security</span> · <span class="tag-inline">endpoint detection</span></div>
   <h1>Local LLM + Unknown Agent Harness on macOS: What an Endpoint Sensor Can Prove</h1>
 
-  <p>All facts below were observed on my Apple Silicon Mac (macOS, SIP enabled), with a sensor built for this research (section 2), in four recorded runs.</p>
+  <p>All facts below were observed on my Apple Silicon Mac (macOS 26.5.1, SIP enabled), with a sensor built for this research (section 2), in four recorded runs.</p>
 
   <h2>About this document</h2>
 
@@ -205,7 +205,7 @@
 
   <p><strong>Claim.</strong> The harness is found only through its loopback flow to the listener, with no product or harness name and no environment hint.</p>
 
-  <p><em>Note: <code>lms</code> is LM Studio's own CLI and only a client of the running app; it connects to <code>Bionic</code> on its control port and the app performs the load, the same path as the Load button.</em></p>
+  <p><em>Note: <code>lms</code> is LM Studio's own CLI and only a client of the running app; it connects to <code>Bionic</code>, the LM Studio app process on this Mac, on its control port and the app performs the load, the same path as the Load button.</em></p>
 
   <p><strong>Setup.</strong> <code>lms unload --all</code> &rarr; capture up &rarr; <code>lms load llama-3.2-3b-instruct</code> &rarr; <code>tiny_harness.py</code> as the user, prompt forcing <code>run_shell</code>.</p>
 
